@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Si usa este repositorio, cítelo como se indica aquí. Autor: Cumplida."
+title: "calculadoras-de-nomina-mx: calculadoras de nómina de México con su procedimiento y su fundamento"
+abstract: "ISR de sueldos (artículo 96 de la LISR) con subsidio para el empleo, aguinaldo, prima vacacional, PTU, finiquito y liquidación, y cuotas del IMSS e INFONAVIT, con el procedimiento paso a paso y el fundamento de cada paso. En línea y como biblioteca de JavaScript y Python."
+type: software
+authors:
+  - name: "Cumplida"
+    website: "https://cumplida.com"
+    email: "hola@cumplida.com"
+    city: "Zapopan"
+    region: "Jalisco"
+    country: "MX"
+version: "0.1.0"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/Cumplida/calculadoras-de-nomina-mx"
+url: "https://cumplida.github.io/calculadoras-de-nomina-mx/"
+keywords:
+  - "nómina"
+  - "ISR"
+  - "aguinaldo"
+  - "finiquito"
+  - "PTU"
+  - "IMSS"
+  - "México"
