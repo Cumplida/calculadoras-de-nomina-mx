@@ -27,7 +27,7 @@ jobs:
         working-directory: js
         run: npm pack --dry-run
       - name: La página carga su código
-        run: node --check docs/app.js
+        run: cp docs/app.js "$RUNNER_TEMP/app.mjs" && node --check "$RUNNER_TEMP/app.mjs"
 
   python:
     name: Python ${{ matrix.python }}
