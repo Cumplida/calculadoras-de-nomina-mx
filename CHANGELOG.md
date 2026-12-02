@@ -5,6 +5,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## Sin publicar
 
+### Cambiado
+
+- El paso a paso y el README dicen con claridad dos criterios de interpretación que no son texto de la ley, a pedido de
+  una revisión independiente (el cálculo no cambia): en la separación, la tasa del artículo 96 de la LISR se aplica sólo
+  a la parte gravada, aunque el artículo dice «al ingreso total por este concepto»; y en un pago no mensual, el tope del
+  subsidio para el empleo se mide llevando el pago a mes, aunque el decreto habla de los ingresos del mes.
+
 ## [0.1.0] — 2026-12-01
 
 Primera versión.

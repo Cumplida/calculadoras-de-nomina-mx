@@ -186,7 +186,7 @@ export function isrSueldo({ ingreso, periodo = 'mensual', anio = 2026, mes = 12,
   if (!s) throw new PorPublicarse(`El subsidio para el empleo de ${anio} todavía no se publica en el DOF.`);
   const fs = ['subsidio', ...(s.transitorio ? ['subsidio-t2'] : [])];
   claves.push(...fs);
-  if (s.dias) paso(pasos, 'Ingreso llevado a mes (para el tope del subsidio)', n2(s.ingresoMensual), null, `Ingreso entre ${s.dias} días por 30.4. El decreto mide el ingreso del mes de calendario; para un periodo menor a un mes, ésta es una estimación del mes.`);
+  if (s.dias) paso(pasos, 'Ingreso llevado a mes (para el tope del subsidio)', n2(s.ingresoMensual), null, `Ingreso entre ${s.dias} días por 30.4. Criterio de esta calculadora: el decreto mide el tope con los ingresos del mes; en un pago menor a un mes esos ingresos aún no se conocen y aquí se estiman llevando el pago a mes. Revise el tope con los ingresos reales del mes al cerrarlo.`);
   if (s.aplica) paso(pasos, 'Subsidio para el empleo', n2(s.monto), fs, `UMA mensual ${pesos(s.umaMensual)} por ${s.porcentaje} % = ${pesos(s.mensual)} al mes${s.dias ? `; entre 30.4 por ${s.dias} días` : ''}.`);
   else paso(pasos, 'Subsidio para el empleo', 0, 'subsidio', `El ingreso del mes (${pesos(s.ingresoMensual)}) excede de ${pesos(s.tope)}: no hay subsidio.`);
   const neto = t._isr.menos(s.monto);
@@ -437,7 +437,7 @@ export function finiquito({
         tasaSep = t._isr.entre(usmo).por(100);
         isrSep = r2(gravadoSep.por(t._isr).entre(usmo));
         paso(pasos, 'Tasa: ISR del último sueldo mensual ordinario entre ese sueldo', n4(tasaSep), ['lisr-96', 'lisr-95'], `ISR de ${pesos(usmo)} con la tarifa: ${pesos(t._isr)}; en por ciento.`);
-        paso(pasos, 'ISR de la separación: gravado por la tasa', n2(isrSep), ['lisr-96', 'lisr-95']);
+        paso(pasos, 'ISR de la separación: gravado por la tasa', n2(isrSep), ['lisr-96', 'lisr-95'], 'Criterio de esta calculadora: el artículo 96 dice que la tasa se aplica «al ingreso total por este concepto»; aquí se aplica sólo a la parte gravada, porque lo exento (artículo 93, fracción XIII) no causa el impuesto. Aplicada al total, la retención saldría mayor.');
       }
     }
   }

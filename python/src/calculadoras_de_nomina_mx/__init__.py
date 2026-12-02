@@ -250,8 +250,9 @@ def isr_sueldo(ingreso, periodo="mensual", anio=2026, mes=12, solo_salario_minim
     claves += ["subsidio"] + (["subsidio-t2"] if s["transitorio"] else [])
     if s["dias"]:
         _paso(pasos, "Ingreso llevado a mes (para el tope del subsidio)", _n(s["ingreso_mensual"]), None,
-              f"Ingreso entre {s['dias']} días por 30.4. El decreto mide el ingreso del mes de calendario; para un "
-              "periodo menor a un mes, ésta es una estimación del mes.")
+              f"Ingreso entre {s['dias']} días por 30.4. Criterio de esta calculadora: el decreto mide el tope con los "
+              "ingresos del mes; en un pago menor a un mes esos ingresos aún no se conocen y aquí se estiman llevando "
+              "el pago a mes. Revise el tope con los ingresos reales del mes al cerrarlo.")
     if s["aplica"]:
         det = (f"UMA mensual {_pesos(s['uma_mensual'])} por {s['porcentaje']} % = {_pesos(s['mensual'])} al mes"
                + (f"; entre 30.4 por {s['dias']} días" if s["dias"] else "") + ".")
@@ -600,7 +601,10 @@ def finiquito(fecha_de_ingreso, fecha_de_baja, salario_diario, salario_diario_in
                 isr_sep = _r(gravado_sep * t["_isr"] / usmo)
                 _paso(pasos, "Tasa: ISR del último sueldo mensual ordinario entre ese sueldo", float(tasa_sep.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)),
                       ["lisr-96", "lisr-95"], f"ISR de {_pesos(usmo)} con la tarifa: {_pesos(t['_isr'])}; en por ciento.")
-                _paso(pasos, "ISR de la separación: gravado por la tasa", _n(isr_sep), ["lisr-96", "lisr-95"])
+                _paso(pasos, "ISR de la separación: gravado por la tasa", _n(isr_sep), ["lisr-96", "lisr-95"],
+                      "Criterio de esta calculadora: el artículo 96 dice que la tasa se aplica «al ingreso total por este "
+                      "concepto»; aquí se aplica sólo a la parte gravada, porque lo exento (artículo 93, fracción XIII) no "
+                      "causa el impuesto. Aplicada al total, la retención saldría mayor.")
     isr_total = None if isr_ord is None else isr_ord + (isr_sep or Decimal(0))
     if isr_total is not None:
         _paso(pasos, "ISR a retener", _n(isr_total))

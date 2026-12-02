@@ -156,9 +156,16 @@ Los datos (tarifas, subsidio, UMA, salarios mínimos y porcentajes del IMSS) son
   dice y no los estima.
 - **Criterios aritméticos que usted debe conocer** (se muestran en el paso a paso): tres meses = 90 días (LFT 89, mes
   de 30 días); años con fracción = días entre 365; vacaciones proporcionales con los días del año de servicio en curso;
-  la exención de la separación se reparte en el orden prima de antigüedad, tres meses, veinte días; la tasa del artículo
-  96 se aplica a la parte gravada; el tope del subsidio en un pago semanal o quincenal se mide con el ingreso llevado a
-  mes; el artículo 174 se calcula sin subsidio. La prima de antigüedad usa el salario integrado topado entre el mínimo y
+  la exención de la separación se reparte en el orden prima de antigüedad, tres meses, veinte días; el artículo 174 se
+  calcula sin subsidio.
+- **Dos criterios de interpretación, no de la ley** (también se dicen en el paso a paso):
+  - *Separación:* el artículo 96 manda aplicar la tasa del último sueldo mensual ordinario «al ingreso total por este
+    concepto»; la calculadora la aplica sólo a la parte gravada, porque lo exento (artículo 93, fracción XIII) no causa el
+    impuesto. Si usted sostiene aplicarla al total, la retención sale mayor.
+  - *Subsidio en pagos no mensuales:* el decreto del subsidio para el empleo mide el tope con los ingresos del mes. En un
+    pago semanal, decenal o quincenal la calculadora decide si hay subsidio llevando el pago a mes (entre los días del
+    periodo por 30.4), porque los ingresos del mes todavía no se conocen; revise el tope con los ingresos reales del mes
+    al cerrarlo. La prima de antigüedad usa el salario integrado topado entre el mínimo y
   el doble del mínimo de la zona.
 - No calcula salarios vencidos ni intereses, el ajuste anual de sueldos (artículo 97), el cálculo anual del artículo 95,
   el reparto de la PTU, la integración del SBC ni el impuesto local sobre nóminas o salarios.
